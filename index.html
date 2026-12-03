@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raza XD Accounts – Game Accounts Store</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -157,7 +158,7 @@ body{font:400 15px/1.65 Inter,system-ui,sans-serif;transition:background .25s,co
 <div class="box" id="inventory"><h2>Account inventory</h2><div id="adminList"></div></div>
 
 <div class="box hide" id="staffBox"><h2>Staff management (owner only)</h2>
-<div class="row"><div><label>Staff email</label><input id="s_em" type="email"></div><div><label>Staff password (min 6)</label><input id="s_pw" type="password" autocomplete="new-password"></div></div>
+<div class="row"><div><label>Staff email</label><input id="s_em" type="email"></div><div><label>Staff password (min 12)</label><input id="s_pw" type="password" autocomplete="new-password"></div></div>
 <button class="btn" id="addStaff">Add staff member</button><div id="staffList" style="margin-top:14px"></div></div>
 </div></div></div></div></main>
 
@@ -169,13 +170,13 @@ body{font:400 15px/1.65 Inter,system-ui,sans-serif;transition:background .25s,co
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {getFirestore,collection,doc,addDoc,setDoc,updateDoc,deleteDoc,getDocs,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import {getFirestore,collection,doc,getDocFromServer,addDoc,setDoc,updateDoc,deleteDoc,getDocs,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const cfg={apiKey:"AIzaSyAB56WQpmYYWnInRYwHbGclDKG46dwqmaU",authDomain:"raza-accounts.firebaseapp.com",projectId:"raza-accounts",storageBucket:"raza-accounts.firebasestorage.app",messagingSenderId:"361145120025",appId:"1:361145120025:web:92a6cc9df9f3cd66c74188"};
 const WA="923483672931";
 const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
 const $=id=>document.getElementById(id);
-let items=[],editId=null,isOwner=false;
+let items=[],editId=null,isOwner=false,authorized=false,authEpoch=0,roleWatch=null;
 
 function toast(t,e){const d=document.createElement('div');d.className='toast'+(e?' err':'');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
 function ytId(u){const m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''}
@@ -213,7 +214,7 @@ const fmt=n=>(n||n===0)?Number(n).toLocaleString('en-US'):'-';
 function card(a){
  const c=el('div','card'),m=el('div','media'),v=ytId(a.video);
  if(v){const i=document.createElement('img');i.src=`https://i.ytimg.com/vi/${v}/hqdefault.jpg`;i.alt=a.title;i.loading='lazy';m.append(i);const p=el('div','play');p.innerHTML='<i>▶</i>';m.append(p);
-  m.onclick=()=>{m.innerHTML=`<iframe src="https://www.youtube.com/embed/${v}?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`};}
+  m.onclick=()=>{const frame=document.createElement("iframe");frame.src=`https://www.youtube.com/embed/${v}?autoplay=1&rel=0`;frame.title="Account video";frame.allow="autoplay; encrypted-media; fullscreen";frame.allowFullscreen=true;m.replaceChildren(frame)};}
  m.append(el('span','tag',a.game||'GAME'));
  if(a.sold)m.append(el('div','soldtag',tr('sold')));
  const b=el('div','body');b.append(el('h3',null,a.title),el('p',null,a.details||''));
@@ -240,18 +241,26 @@ function route(){const a=location.hash==='#admin';document.body.classList.toggle
 addEventListener('hashchange',route);route();applyLang();
 
 /* ---------- Auth ---------- */
-$('loginBtn').onclick=async()=>{const m=$('loginMsg');m.classList.add('hide');
- try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){m.textContent='Login nahi hua: email ya password galat hai.';m.classList.remove('hide')}};
+$('loginBtn').onclick=async()=>{const m=$('loginMsg'),btn=$('loginBtn');m.classList.add('hide');btn.disabled=true;
+ try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){m.textContent='Unable to sign in. Check credentials or try later.';m.classList.remove('hide')}finally{$('pw').value='';btn.disabled=false}};
 $('logout').onclick=()=>signOut(auth);
 onAuthStateChanged(auth,async u=>{
- $('loginBox').classList.toggle('hide',!!u);$('panel').classList.toggle('hide',!u);
+ const epoch=++authEpoch; if(roleWatch){roleWatch();roleWatch=null} authorized=false;isOwner=false;
+ $('panel').classList.add('hide');$('staffBox').classList.add('hide');$('staffNav').classList.add('hide');$('staffList').replaceChildren();$('loginBox').classList.toggle('hide',!!u);
  if(!u)return;
- isOwner=false;
- try{await getDocs(collection(db,'staff'));isOwner=true}catch(e){}
- $('who').textContent=(isOwner?'Owner: ':'Staff: ')+u.email;
- $('staffBox').classList.toggle('hide',!isOwner);$('staffNav').classList.toggle('hide',!isOwner);
- if(isOwner)loadStaff();
- renderAdminList();
+ try{
+  const owner=await getDocFromServer(doc(db,'owners',u.uid));
+  const role=owner.exists()? 'owners':'staff';
+  const member=owner.exists()?owner:await getDocFromServer(doc(db,'staff',u.uid));
+  if(epoch!==authEpoch)return;
+  if(!member.exists())throw Error('Access denied');
+  authorized=true;isOwner=role==='owners';$('panel').classList.remove('hide');
+  $('who').textContent=(isOwner?'Owner: ':'Staff: ')+u.email;
+  $('staffBox').classList.toggle('hide',!isOwner);$('staffNav').classList.toggle('hide',!isOwner);
+  if(isOwner)loadStaff().catch(()=>toast('Unable to load staff',1));
+  renderAdminList();
+  roleWatch=onSnapshot(doc(db,role,u.uid),snap=>{if(epoch===authEpoch&&!snap.exists())signOut(auth)},()=>{if(epoch===authEpoch)signOut(auth)});
+ }catch(e){if(epoch!==authEpoch)return;await signOut(auth);$('loginMsg').textContent='Access denied or authorization unavailable.';$('loginMsg').classList.remove('hide');}
 });
 
 /* ---------- Accounts CRUD ---------- */
@@ -259,14 +268,18 @@ const F=['title','game','video','pkr','inr','usdt','details'];
 function clearForm(){F.forEach(k=>$('f_'+k).value='');editId=null;$('formTitle').textContent='Add new account';$('cancel').classList.add('hide')}
 $('cancel').onclick=clearForm;
 $('save').onclick=async()=>{
+ if(!authorized)return; if($('save').disabled)return;
  const d={};F.forEach(k=>d[k]=$('f_'+k).value.trim());
  if(!d.title){toast('Title zaroori hai',1);return}
  ['pkr','inr','usdt'].forEach(k=>d[k]=d[k]===''?null:Number(d[k]));
+ if(d.title.length>160||d.game.length>80||d.details.length>6000||d.video.length>500||['pkr','inr','usdt'].some(k=>d[k]!==null&&(!Number.isFinite(d[k])||d[k]<0||d[k]>1000000000))){toast('Invalid account details or prices',1);return}
+ if(d.video){try{const u=new URL(d.video);if(u.protocol!=='https:'||!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname)||!ytId(d.video))throw Error()}catch(e){toast('Enter a valid HTTPS YouTube link',1);return}}
+ $('save').disabled=true;
  try{
   if(editId){await updateDoc(doc(db,'accounts',editId),d);toast('Updated')}
   else{await addDoc(collection(db,'accounts'),{...d,sold:false,createdAt:serverTimestamp()});toast('Account add ho gaya')}
   clearForm();
- }catch(e){toast('Save nahi hua: permission ya internet check karo',1)}
+ }catch(e){toast('Save nahi hua: permission ya internet check karo',1)}finally{$('save').disabled=false}
 };
 function renderAdminList(){
  const L=$('adminList');if(!L)return;L.innerHTML='';$('statTotal').textContent=items.length;$('statSold').textContent=items.filter(a=>a.sold).length;$('statAvailable').textContent=items.filter(a=>!a.sold).length;
@@ -291,14 +304,16 @@ async function loadStaff(){
   r.append(el('div',null,d.data().email),b);L.append(r)});
 }
 $('addStaff').onclick=async()=>{
+ if(!authorized||!isOwner||$('addStaff').disabled)return;
  const em=$('s_em').value.trim(),pw=$('s_pw').value;
- if(!em||pw.length<6){toast('Email aur 6+ character password do',1);return}
+ if(!em||pw.length<12){toast('Email aur 12+ character password do',1);return}
+ $('addStaff').disabled=true;
  try{
   const app2=initializeApp(cfg,'staff'+Date.now()),a2=getAuth(app2);
   const cr=await createUserWithEmailAndPassword(a2,em,pw);
   await setDoc(doc(db,'staff',cr.user.uid),{email:em,createdAt:serverTimestamp()});
   await signOut(a2);$('s_em').value='';$('s_pw').value='';toast('Staff ban gaya');loadStaff();
- }catch(e){toast('Staff nahi bana: email pehle se use mein ho sakti hai',1)}
+ }catch(e){toast('Staff creation failed; check Authentication and permissions',1)}finally{$('s_pw').value='';$('addStaff').disabled=false}
 };
 </script>
 <script>
