@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raza Accounts – Game Accounts Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03050d;--panel:#080e22;--line:#17316d;--txt:#e6f1ff;--mut:#8aa3cf;--cy:#00e5ff;--mg:#ff2bd6;--vio:#7c5cff;--ok:#3ddc97;--bad:#ff5d73}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:600 18px/1.5 Rajdhani,system-ui,sans-serif;min-height:100vh}
+[dir=rtl] body,[dir=rtl]{font-family:'Noto Nastaliq Urdu',Rajdhani,sans-serif;line-height:1.9}
+h1,h2,h3,.brand{font-family:Orbitron,sans-serif;font-weight:700}
+a{color:var(--cy)}
+.wrap{max-width:1120px;margin:auto;padding:0 18px}
+header{position:sticky;top:0;z-index:5;background:#03050dee;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;min-height:64px;gap:10px;flex-wrap:wrap}
+.brand{font-size:20px;letter-spacing:1px;text-decoration:none;color:var(--txt)}.brand b{color:var(--cy);text-shadow:0 0 14px #00e5ff88}
+nav{display:flex;gap:18px;align-items:center}nav a{color:var(--mut);text-decoration:none;font-size:17px}nav a:hover{color:var(--cy)}
+.seg{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;border:0;color:var(--mut);padding:5px 11px;font:700 15px Rajdhani,sans-serif;cursor:pointer}
+.seg button.on{background:var(--cy);color:#001018}
+.hero{position:relative;overflow:hidden;padding:84px 0 70px;border-bottom:1px solid var(--line)}
+.hero:before{content:"";position:absolute;left:-20%;right:-20%;bottom:-10%;height:80%;background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/48px 48px;transform:perspective(420px) rotateX(62deg);transform-origin:bottom;animation:grid 3s linear infinite;mask-image:linear-gradient(transparent,#000 40%)}
+.hero:after{content:"";position:absolute;width:520px;height:520px;right:-120px;top:-200px;background:radial-gradient(circle,#ff2bd633,transparent 65%)}
+@keyframes grid{to{background-position:0 48px,48px 0}}
+.hero .wrap{position:relative;z-index:1}
+.hero h1{font-size:clamp(30px,6.4vw,66px);line-height:1.12;font-weight:900;max-width:15ch;text-shadow:0 0 28px #00e5ff44;animation:rise .8s both}
+[dir=rtl] .hero h1{line-height:1.6}
+.hero h1 em{font-style:normal;color:var(--cy);display:block;text-shadow:0 0 22px #00e5ffaa}
+.hero p{color:var(--mut);font-size:20px;max-width:48ch;margin:16px 0 28px;animation:rise .8s .15s both}
+.cta{display:flex;gap:12px;flex-wrap:wrap;animation:rise .8s .3s both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.btn{border:1px solid var(--cy);border-radius:4px;padding:11px 20px;font:700 17px Rajdhani,sans-serif;cursor:pointer;text-align:center;text-decoration:none;display:inline-block;background:var(--cy);color:#001018;transition:box-shadow .2s,transform .15s;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn:hover{box-shadow:0 0 22px #00e5ff99}.btn:active{transform:scale(.97)}
+.btn.wa{background:#1fd361;border-color:#1fd361}.btn.wa:hover{box-shadow:0 0 22px #1fd36199}
+.btn.sm{padding:6px 13px;font-size:15px}.btn.ghost{background:transparent;color:var(--txt);border-color:var(--line)}.btn.red{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.off{background:#1a2347;border-color:#1a2347;color:var(--mut);pointer-events:none}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-bottom:1px solid var(--line)}
+.trust div{padding:22px 18px;border-inline-end:1px solid var(--line)}.trust b{font-family:Orbitron;font-size:15px;color:var(--cy);display:block}.trust span{color:var(--mut)}
+section{padding:56px 0}
+section>.wrap>h2,.sech{font-size:clamp(22px,4vw,32px);margin-bottom:22px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px;align-items:center}
+input,select,textarea{background:#060b1b;border:1px solid var(--line);color:var(--txt);border-radius:4px;padding:10px 13px;font:600 17px Rajdhani,sans-serif;width:100%}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.tools input{max-width:300px}.tools select{max-width:190px}.tools .seg{margin-inline-start:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:before,.card:after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cy);z-index:2;pointer-events:none}
+.card:before{top:-1px;left:-1px;border-right:0;border-bottom:0}.card:after{bottom:-1px;right:-1px;border-left:0;border-top:0}
+.card:hover{transform:translateY(-5px);box-shadow:0 0 28px #00e5ff33;border-color:var(--cy)}
+.media{position:relative;aspect-ratio:16/9;background:#02040a;cursor:pointer}
+.media img{width:100%;height:100%;object-fit:cover}.media iframe{width:100%;height:100%;border:0}
+.play{position:absolute;inset:0;display:grid;place-items:center}
+.play i{width:60px;height:60px;border:2px solid var(--cy);border-radius:50%;background:#03050dcc;color:var(--cy);display:grid;place-items:center;font-style:normal;box-shadow:0 0 20px #00e5ff66;transition:transform .2s}
+.media:hover .play i{transform:scale(1.14)}
+.tag{position:absolute;top:10px;left:10px;background:#03050dd9;border:1px solid var(--cy);color:var(--cy);padding:0 10px;font:700 14px Orbitron,sans-serif}
+.soldtag{position:absolute;inset:0;display:grid;place-items:center;background:#03050d99;font:900 30px Orbitron;color:var(--bad);letter-spacing:4px;pointer-events:none}
+.body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.body h3{font-size:17px;line-height:1.35}
+.body p{color:var(--mut);font-size:17px;white-space:pre-line;flex:1}
+.price{font:900 28px Orbitron,sans-serif;color:var(--txt)}.price small{font-size:14px;color:var(--cy);margin-inline-start:6px}
+.other{color:var(--mut);font-size:16px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:50px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.step{border:1px solid var(--line);padding:20px;background:var(--panel)}.step b{font:900 34px Orbitron;color:var(--mg);display:block}
+.step h3{font-size:17px;margin:6px 0}.step p{color:var(--mut)}
+details{border:1px solid var(--line);background:var(--panel);margin-bottom:10px}
+summary{padding:14px 18px;cursor:pointer;font:700 19px Rajdhani}details p{padding:0 18px 16px;color:var(--mut)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--mut);text-align:center}
+.fab{position:fixed;bottom:18px;inset-inline-end:18px;z-index:6;width:58px;height:58px;border-radius:50%;background:#1fd361;display:grid;place-items:center;box-shadow:0 0 24px #1fd36199;text-decoration:none;font-size:28px}
+.box{background:var(--panel);border:1px solid var(--line);padding:20px;margin:22px 0}
+.box h2{font-size:19px;margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-bottom:10px}
+label{font-size:15px;color:var(--mut);display:block;margin-bottom:3px}
+.li{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0;flex-wrap:wrap}
+.li .acts{display:flex;gap:8px}
+.msg{padding:10px 14px;background:#060b1b;border:1px solid var(--line);margin:10px 0}
+.toast{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ok);color:#04210f;padding:10px 18px;font-weight:700;z-index:9;animation:rise .3s}
+.toast.err{background:var(--bad);color:#fff}
+.hide{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="#">RAZA <b>ACCOUNTS</b></a>
+<nav><a href="#accounts" data-i="nav_acc"></a><a href="#how" data-i="nav_how"></a><a href="#faq" data-i="nav_faq"></a></nav>
+<div class="seg" id="langSeg"><button data-l="en">EN</button><button data-l="ur">اردو</button><button data-l="hi">हिं</button></div></div></header>
+
+<main id="shop">
+<section class="hero"><div class="wrap">
+<h1><span data-i="h1a"></span><em data-i="h1b"></em></h1>
+<p data-i="sub"></p>
+<div class="cta"><a class="btn" href="#accounts" data-i="cta1"></a><a class="btn wa" id="waTop" target="_blank" rel="noopener" data-i="cta2"></a></div>
+</div></section>
+<div class="trust wrap" style="padding:0"><div><b data-i="t1t"></b><span data-i="t1d"></span></div><div><b data-i="t2t"></b><span data-i="t2d"></span></div><div><b data-i="t3t"></b><span data-i="t3d"></span></div></div>
+
+<section id="accounts"><div class="wrap">
+<h2 data-i="sec_acc"></h2>
+<div class="tools"><input id="q" data-p="search" aria-label="Search"><select id="gf" aria-label="Game"></select>
+<div class="seg" id="curSeg"><button data-c="PKR">PKR</button><button data-c="INR">INR</button><button data-c="USDT">USDT</button></div></div>
+<div class="grid" id="list"></div>
+</div></section>
+
+<section id="how" style="background:#050917"><div class="wrap"><h2 data-i="sec_how"></h2>
+<div class="steps"><div class="step"><b>01</b><h3 data-i="s1t"></h3><p data-i="s1d"></p></div><div class="step"><b>02</b><h3 data-i="s2t"></h3><p data-i="s2d"></p></div><div class="step"><b>03</b><h3 data-i="s3t"></h3><p data-i="s3d"></p></div></div></div></section>
+
+<section id="faq"><div class="wrap" style="max-width:800px"><h2 data-i="sec_faq"></h2>
+<details><summary data-i="q1"></summary><p data-i="a1"></p></details>
+<details><summary data-i="q2"></summary><p data-i="a2"></p></details>
+<details><summary data-i="q3"></summary><p data-i="a3"></p></details></div></section>
+</main>
+<a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<main id="admin" class="hide"><div class="wrap">
+<div class="box" id="loginBox"><h2>Admin / Staff login</h2>
+<div class="row"><div><label>Email</label><input id="em" type="email" autocomplete="username"></div><div><label>Password</label><input id="pw" type="password" autocomplete="current-password"></div></div>
+<button class="btn" id="loginBtn">Login</button><div class="msg hide" id="loginMsg"></div></div>
+
+<div id="panel" class="hide">
+<div class="li" style="border:0"><h2 id="who"></h2><button class="btn sm ghost" id="logout">Logout</button></div>
+<div class="box"><h2 id="formTitle">Naya account add karo</h2>
+<div class="row">
+<div><label>Title</label><input id="f_title" placeholder="Jaise: PUBG Mobile Conqueror ID"></div>
+<div><label>Game</label><input id="f_game" placeholder="PUBG, Free Fire, COD…"></div>
+<div><label>YouTube video link (Unlisted)</label><input id="f_video" placeholder="https://youtu.be/…"></div></div>
+<div class="row">
+<div><label>Price PKR</label><input id="f_pkr" type="number" min="0"></div>
+<div><label>Price INR</label><input id="f_inr" type="number" min="0"></div>
+<div><label>Price USDT</label><input id="f_usdt" type="number" min="0" step="0.01"></div></div>
+<label>Details (har line alag)</label><textarea id="f_details" rows="5" placeholder="Level, skins, rank, email access…"></textarea>
+<div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="save">Save account</button><button class="btn ghost hide" id="cancel">Cancel</button></div></div>
+<div class="box"><h2>Saare accounts</h2><div id="adminList"></div></div>
+
+<div class="box hide" id="staffBox"><h2>Staff (sirf owner)</h2>
+<div class="row"><div><label>Staff email</label><input id="s_em" type="email"></div><div><label>Staff password (min 6)</label><input id="s_pw" type="text"></div></div>
+<button class="btn" id="addStaff">Staff add karo</button><div id="staffList" style="margin-top:14px"></div></div>
+</div></div></main>
+
+<footer><div class="wrap">© Raza Accounts</div></footer>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,setDoc,updateDoc,deleteDoc,getDocs,onSnapshot,query,orderBy,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const cfg={apiKey:"AIzaSyAB56WQpmYYWnInRYwHbGclDKG46dwqmaU",authDomain:"raza-accounts.firebaseapp.com",projectId:"raza-accounts",storageBucket:"raza-accounts.firebasestorage.app",messagingSenderId:"361145120025",appId:"1:361145120025:web:92a6cc9df9f3cd66c74188"};
+const WA="923483672931";
+const app=initializeApp(cfg),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+let items=[],editId=null,isOwner=false;
+
+function toast(t,e){const d=document.createElement('div');d.className='toast'+(e?' err':'');d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+function ytId(u){const m=(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);return m?m[1]:''}
+function money(n,c){return n||n===0?(c==='USDT'?Number(n).toLocaleString():Number(n).toLocaleString())+'':'-'}
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+
+/* ---------- Language & currency ---------- */
+const T={
+en:{nav_acc:"Accounts",nav_how:"How to buy",nav_faq:"FAQ",h1a:"Premium game accounts.",h1b:"Proven on video.",sub:"Watch the full screen recording of every account before you buy. Prices in PKR, INR and USDT.",cta1:"Browse accounts",cta2:"Chat on WhatsApp",t1t:"VIDEO PROOF",t1d:"Every account has a screen recording",t2t:"3 CURRENCIES",t2d:"Pay in PKR, INR or USDT",t3t:"WHATSAPP SUPPORT",t3d:"Order and talk to us directly",sec_acc:"Available accounts",search:"Search accounts",allg:"All games",empty:"No account matches your search.",empty2:"No accounts listed right now. Check back soon.",buy:"Order on WhatsApp",sold:"SOLD",loaderr:"Could not load accounts. Please refresh.",sec_how:"How to buy",s1t:"Pick an account",s1d:"Browse, watch the video and read the details.",s2t:"Tap WhatsApp",s2d:"Chat opens with the account details already typed. Just press send.",s3t:"Pay and receive",s3d:"We share the payment steps and hand over the account.",sec_faq:"FAQ",q1:"How do I order?",a1:"Press the WhatsApp button on the account you like. The message with its name, ID and price is filled in for you.",q2:"Which currencies do you accept?",a2:"Prices are shown in Pakistani rupees, Indian rupees and USDT. Switch the currency above the list.",q3:"Can I see the account before buying?",a3:"Yes. Each listing has a screen-recording video that shows the account."},
+ur:{nav_acc:"اکاؤنٹس",nav_how:"خریدنے کا طریقہ",nav_faq:"سوالات",h1a:"پریمیم گیم اکاؤنٹس۔",h1b:"ویڈیو سے ثابت شدہ۔",sub:"خریدنے سے پہلے ہر اکاؤنٹ کی مکمل اسکرین ریکارڈنگ دیکھیں۔ قیمتیں PKR، INR اور USDT میں۔",cta1:"اکاؤنٹس دیکھیں",cta2:"واٹس ایپ پر بات کریں",t1t:"ویڈیو ثبوت",t1d:"ہر اکاؤنٹ کی اسکرین ریکارڈنگ موجود ہے",t2t:"3 کرنسیاں",t2d:"PKR، INR یا USDT میں ادائیگی",t3t:"واٹس ایپ سپورٹ",t3d:"براہِ راست آرڈر اور بات چیت",sec_acc:"دستیاب اکاؤنٹس",search:"اکاؤنٹ تلاش کریں",allg:"تمام گیمز",empty:"آپ کی تلاش سے کوئی اکاؤنٹ نہیں ملا۔",empty2:"فی الحال کوئی اکاؤنٹ دستیاب نہیں۔ جلد دوبارہ دیکھیں۔",buy:"واٹس ایپ پر آرڈر کریں",sold:"فروخت",loaderr:"اکاؤنٹس لوڈ نہیں ہوئے۔ صفحہ ریفریش کریں۔",sec_how:"خریدنے کا طریقہ",s1t:"اکاؤنٹ چنیں",s1d:"ویڈیو دیکھیں اور تفصیل پڑھیں۔",s2t:"واٹس ایپ دبائیں",s2d:"اکاؤنٹ کی تفصیل کے ساتھ چیٹ کھل جائے گی۔ بس سینڈ کریں۔",s3t:"ادائیگی کریں اور اکاؤنٹ لیں",s3d:"ہم ادائیگی کا طریقہ بتائیں گے اور اکاؤنٹ حوالے کریں گے۔",sec_faq:"عام سوالات",q1:"آرڈر کیسے کروں؟",a1:"پسندیدہ اکاؤنٹ پر واٹس ایپ بٹن دبائیں۔ نام، ID اور قیمت کے ساتھ میسج خود لکھا ہوا آئے گا۔",q2:"کون سی کرنسی چلتی ہے؟",a2:"قیمتیں پاکستانی روپے، انڈین روپے اور USDT میں ہیں۔ لسٹ کے اوپر سے کرنسی بدلیں۔",q3:"خریدنے سے پہلے اکاؤنٹ دیکھ سکتا ہوں؟",a3:"جی ہاں۔ ہر لسٹنگ میں اسکرین ریکارڈنگ ویڈیو موجود ہے۔"},
+hi:{nav_acc:"अकाउंट्स",nav_how:"कैसे खरीदें",nav_faq:"सवाल",h1a:"प्रीमियम गेम अकाउंट्स।",h1b:"वीडियो से प्रमाणित।",sub:"खरीदने से पहले हर अकाउंट की पूरी स्क्रीन रिकॉर्डिंग देखें। कीमतें PKR, INR और USDT में।",cta1:"अकाउंट्स देखें",cta2:"WhatsApp पर चैट करें",t1t:"वीडियो प्रूफ",t1d:"हर अकाउंट की स्क्रीन रिकॉर्डिंग मौजूद है",t2t:"3 करेंसी",t2d:"PKR, INR या USDT में पेमेंट",t3t:"WhatsApp सपोर्ट",t3d:"सीधे ऑर्डर करें और बात करें",sec_acc:"उपलब्ध अकाउंट्स",search:"अकाउंट खोजें",allg:"सभी गेम्स",empty:"आपकी खोज से कोई अकाउंट नहीं मिला।",empty2:"अभी कोई अकाउंट उपलब्ध नहीं है। जल्द दोबारा देखें।",buy:"WhatsApp पर ऑर्डर करें",sold:"बिक गया",loaderr:"अकाउंट्स लोड नहीं हुए। पेज रिफ्रेश करें।",sec_how:"कैसे खरीदें",s1t:"अकाउंट चुनें",s1d:"वीडियो देखें और डिटेल पढ़ें।",s2t:"WhatsApp दबाएँ",s2d:"अकाउंट की डिटेल के साथ चैट खुलेगी। बस सेंड करें।",s3t:"पेमेंट करें और अकाउंट लें",s3d:"हम पेमेंट का तरीका बताएँगे और अकाउंट सौंप देंगे।",sec_faq:"अक्सर पूछे सवाल",q1:"ऑर्डर कैसे करूँ?",a1:"पसंद के अकाउंट पर WhatsApp बटन दबाएँ। नाम, ID और कीमत वाला मैसेज अपने-आप लिखा मिलेगा।",q2:"कौन सी करेंसी चलती है?",a2:"कीमतें पाकिस्तानी रुपये, भारतीय रुपये और USDT में हैं। लिस्ट के ऊपर से करेंसी बदलें।",q3:"खरीदने से पहले अकाउंट देख सकता हूँ?",a3:"हाँ। हर लिस्टिंग में स्क्रीन रिकॉर्डिंग वीडियो है।"}};
+let lang='en',cur='PKR';
+try{lang=localStorage.getItem('lang')||'en';cur=localStorage.getItem('cur')||'PKR'}catch(e){}
+const tr=k=>(T[lang]&&T[lang][k])||T.en[k];
+function applyLang(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ur'?'rtl':'ltr';
+ document.querySelectorAll('[data-i]').forEach(e=>e.textContent=tr(e.dataset.i));
+ document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=tr(e.dataset.p));
+ document.querySelectorAll('#langSeg button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+ document.querySelectorAll('#curSeg button').forEach(b=>b.classList.toggle('on',b.dataset.c===cur));
+ fillGames();renderShop();
+}
+document.querySelectorAll('#langSeg button').forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('lang',lang)}catch(e){}applyLang()});
+document.querySelectorAll('#curSeg button').forEach(b=>b.onclick=()=>{cur=b.dataset.c;try{localStorage.setItem('cur',cur)}catch(e){}applyLang()});
+const waGen=`https://wa.me/${WA}?text=${encodeURIComponent('Salam! I want to ask about your game accounts.')}`;
+$('waTop').href=waGen;$('waFab').href=waGen;
+
+/* ---------- Public shop ---------- */
+function waLink(a){
+ const msg=`Salam! I want this account:\n\n*${a.title}*\nGame: ${a.game||'-'}\nID: ${a.id}\nPrice: ${a.pkr||'-'} PKR / ${a.inr||'-'} INR / ${a.usdt||'-'} USDT\n\nPlease share the payment steps.`;
+ return `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+}
+const KEY={PKR:'pkr',INR:'inr',USDT:'usdt'};
+const fmt=n=>(n||n===0)?Number(n).toLocaleString('en-US'):'-';
+function card(a){
+ const c=el('div','card'),m=el('div','media'),v=ytId(a.video);
+ if(v){const i=document.createElement('img');i.src=`https://i.ytimg.com/vi/${v}/hqdefault.jpg`;i.alt=a.title;i.loading='lazy';m.append(i);const p=el('div','play');p.innerHTML='<i>▶</i>';m.append(p);
+  m.onclick=()=>{m.innerHTML=`<iframe src="https://www.youtube.com/embed/${v}?autoplay=1&rel=0" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>`};}
+ m.append(el('span','tag',a.game||'GAME'));
+ if(a.sold)m.append(el('div','soldtag',tr('sold')));
+ const b=el('div','body');b.append(el('h3',null,a.title),el('p',null,a.details||''));
+ const pr=el('div','price',fmt(a[KEY[cur]]));pr.append(el('small',null,cur));
+ const oth=el('div','other',Object.keys(KEY).filter(k=>k!==cur).map(k=>`${fmt(a[KEY[k]])} ${k}`).join('  •  '));
+ const btn=el('a','btn wa'+(a.sold?' off':''),a.sold?tr('sold'):tr('buy'));
+ if(!a.sold){btn.href=waLink(a);btn.target='_blank';btn.rel='noopener'}
+ b.append(pr,oth,btn);c.append(m,b);return c;
+}
+function renderShop(){
+ const q=$('q').value.toLowerCase(),g=$('gf').value,L=$('list');L.innerHTML='';
+ const r=items.filter(a=>(!g||a.game===g)&&(!q||(a.title+' '+(a.game||'')+' '+(a.details||'')).toLowerCase().includes(q)));
+ if(!r.length){L.append(el('div','empty',items.length?tr('empty'):tr('empty2')));return}
+ r.forEach(a=>L.append(card(a)));
+}
+function fillGames(){const s=$('gf'),cur0=s.value;s.innerHTML='';const o0=el('option',null,tr('allg'));o0.value='';s.append(o0);[...new Set(items.map(a=>a.game).filter(Boolean))].forEach(g=>{const o=el('option',null,g);o.value=g;s.append(o)});s.value=cur0}
+$('q').oninput=renderShop;$('gf').onchange=renderShop;
+onSnapshot(query(collection(db,'accounts'),orderBy('createdAt','desc')),s=>{
+ items=s.docs.map(d=>({id:d.id,...d.data()}));fillGames();renderShop();renderAdminList();
+},e=>{$('list').innerHTML='';$('list').append(el('div','empty',tr('loaderr')))});
+
+/* ---------- Routing (admin is private: open /#admin directly) ---------- */
+function route(){const a=location.hash==='#admin';$('shop').classList.toggle('hide',a);$('admin').classList.toggle('hide',!a);$('waFab').classList.toggle('hide',a);if(a)scrollTo(0,0)}
+addEventListener('hashchange',route);route();applyLang();
+
+/* ---------- Auth ---------- */
+$('loginBtn').onclick=async()=>{const m=$('loginMsg');m.classList.add('hide');
+ try{await signInWithEmailAndPassword(auth,$('em').value.trim(),$('pw').value)}catch(e){m.textContent='Login nahi hua: email ya password galat hai.';m.classList.remove('hide')}};
+$('logout').onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async u=>{
+ $('loginBox').classList.toggle('hide',!!u);$('panel').classList.toggle('hide',!u);
+ if(!u)return;
+ isOwner=false;
+ try{await getDocs(collection(db,'staff'));isOwner=true}catch(e){}
+ $('who').textContent=(isOwner?'Owner: ':'Staff: ')+u.email;
+ $('staffBox').classList.toggle('hide',!isOwner);
+ if(isOwner)loadStaff();
+ renderAdminList();
+});
+
+/* ---------- Accounts CRUD ---------- */
+const F=['title','game','video','pkr','inr','usdt','details'];
+function clearForm(){F.forEach(k=>$('f_'+k).value='');editId=null;$('formTitle').textContent='Naya account add karo';$('cancel').classList.add('hide')}
+$('cancel').onclick=clearForm;
+$('save').onclick=async()=>{
+ const d={};F.forEach(k=>d[k]=$('f_'+k).value.trim());
+ if(!d.title){toast('Title zaroori hai',1);return}
+ ['pkr','inr','usdt'].forEach(k=>d[k]=d[k]===''?null:Number(d[k]));
+ try{
+  if(editId){await updateDoc(doc(db,'accounts',editId),d);toast('Updated')}
+  else{await addDoc(collection(db,'accounts'),{...d,sold:false,createdAt:serverTimestamp()});toast('Account add ho gaya')}
+  clearForm();
+ }catch(e){toast('Save nahi hua: permission ya internet check karo',1)}
+};
+function renderAdminList(){
+ const L=$('adminList');if(!L)return;L.innerHTML='';
+ if(!items.length){L.append(el('div','msg','Abhi koi account nahi. Upar form se pehla account add karo.'));return}
+ items.forEach(a=>{
+  const r=el('div','li'),t=el('div',null,`${a.title} — ${a.game||''} ${a.sold?'(SOLD)':''}`);
+  const x=el('div','acts');
+  const e=el('button','btn sm ghost','Edit');e.onclick=()=>{editId=a.id;F.forEach(k=>$('f_'+k).value=a[k]??'');$('formTitle').textContent='Account edit karo';$('cancel').classList.remove('hide');scrollTo(0,0)};
+  const s=el('button','btn sm ghost',a.sold?'Available karo':'Sold karo');s.onclick=()=>updateDoc(doc(db,'accounts',a.id),{sold:!a.sold}).catch(()=>toast('Nahi hua',1));
+  const d=el('button','btn sm red','Delete');d.onclick=()=>{if(confirm('Ye account delete karna hai?'))deleteDoc(doc(db,'accounts',a.id)).then(()=>toast('Delete ho gaya')).catch(()=>toast('Nahi hua',1))};
+  x.append(e,s,d);r.append(t,x);L.append(r);
+ });
+}
+
+/* ---------- Staff (owner only) ---------- */
+async function loadStaff(){
+ const L=$('staffList');L.innerHTML='';
+ const s=await getDocs(collection(db,'staff'));
+ if(s.empty)L.append(el('div','msg','Abhi koi staff nahi.'));
+ s.forEach(d=>{const r=el('div','li'),b=el('button','btn sm red','Access hatao');
+  b.onclick=async()=>{if(confirm('Is staff ka access hatana hai?')){await deleteDoc(doc(db,'staff',d.id));loadStaff()}};
+  r.append(el('div',null,d.data().email),b);L.append(r)});
+}
+$('addStaff').onclick=async()=>{
+ const em=$('s_em').value.trim(),pw=$('s_pw').value;
+ if(!em||pw.length<6){toast('Email aur 6+ character password do',1);return}
+ try{
+  const app2=initializeApp(cfg,'staff'+Date.now()),a2=getAuth(app2);
+  const cr=await createUserWithEmailAndPassword(a2,em,pw);
+  await setDoc(doc(db,'staff',cr.user.uid),{email:em,createdAt:serverTimestamp()});
+  await signOut(a2);$('s_em').value='';$('s_pw').value='';toast('Staff ban gaya');loadStaff();
+ }catch(e){toast('Staff nahi bana: email pehle se use mein ho sakti hai',1)}
+};
+</script>
+</body>
+</html>
