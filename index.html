@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Raza Accounts – Game Accounts Store</title>
+<title>Raza XD Accounts – Game Accounts Store</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#03050d;--panel:#080e22;--line:#17316d;--txt:#e6f1ff;--mut:#8aa3cf;--cy:#00e5ff;--mg:#ff2bd6;--vio:#7c5cff;--ok:#3ddc97;--bad:#ff5d73}
 *{box-sizing:border-box;margin:0}
@@ -82,19 +82,41 @@ label{font-size:15px;color:var(--mut);display:block;margin-bottom:3px}
 .toast.err{background:var(--bad);color:#fff}
 .hide{display:none!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+:root{color-scheme:dark;--bg:#0b0b0d;--panel:#151518;--line:#303035;--txt:#faf9f7;--mut:#a5a5af;--cy:#ff791d;--mg:#ff9b50;--vio:#ff791d;--ok:#39d98a;--bad:#f05263;--field:#101013;--header:#0b0b0de8;--soft:#1c1b1b;--shadow:0 16px 50px #0004}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f6f3;--panel:#fff;--line:#dedbd6;--txt:#191817;--mut:#64616a;--cy:#c84c00;--mg:#d65b0c;--field:#f5f4f1;--header:#faf9f5ed;--soft:#edeae5;--shadow:0 14px 35px #3b27100c}
+body{font:400 15px/1.65 Inter,system-ui,sans-serif;transition:background .25s,color .25s}h1,h2,h3,.brand,.price,.step b,.trust b{font-family:Outfit,system-ui,sans-serif} .wrap{max-width:1240px;padding-inline:28px}header{background:var(--header);backdrop-filter:blur(18px);z-index:10}header .wrap{min-height:78px;gap:22px}.brand{display:flex;align-items:center;gap:7px;letter-spacing:-.7px;font-size:23px;font-weight:800;white-space:nowrap}.brand b{text-shadow:none}.brand:before{content:'R';display:grid;place-items:center;background:#ff791d;color:#15100c;width:36px;height:36px;border-radius:11px;font-size:24px;font-weight:900;margin-inline-end:4px}nav{gap:24px}nav a{font-size:14px;font-weight:600;position:relative}nav a:after{content:'';position:absolute;bottom:-7px;inset-inline-start:0;width:0;height:2px;background:var(--cy);transition:width .2s}nav a:hover:after{width:100%}.header-actions{display:flex;align-items:center;gap:10px}.seg{border-radius:12px;background:var(--field);padding:3px;gap:3px}.seg button{font:600 12px Inter,sans-serif;border-radius:8px;padding:8px 12px;transition:background .2s,color .2s,transform .2s}.seg button.on{background:#ff791d;color:#18100a}.seg button:hover{transform:translateY(-1px)}#themeToggle{border:1px solid var(--line);background:var(--panel);color:var(--txt);width:40px;height:40px;border-radius:12px;display:grid;place-items:center;cursor:pointer;font-size:20px;transition:transform .25s}#themeToggle:hover{transform:rotate(15deg)}
+.hero{padding:100px 0 92px;background:radial-gradient(ellipse at 85% 20%,#ff791d22,transparent 48%),var(--bg)}.hero:before{background:linear-gradient(#ff791d13 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#ff791d13 1px,transparent 1px) 0 0/60px 60px;animation:none;height:100%;bottom:-20%}.hero:after{background:radial-gradient(circle,#ff791d30,transparent 65%);width:700px;height:700px}.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:40px}.hero h1{font-size:clamp(40px,5.7vw,78px);line-height:1.03;letter-spacing:-.055em;text-shadow:none;max-width:16ch;font-weight:800}.hero h1 em{text-shadow:none;margin-top:5px}.hero p{font-size:17px;line-height:1.75;margin:24px 0 30px}.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--cy);font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px}.eyebrow:before{content:'';width:8px;height:8px;background:#ff791d;border-radius:50%;box-shadow:0 0 14px #ff791d}.hero-art{position:relative;display:grid;place-items:center;min-height:340px;isolation:isolate}.hero-art:before,.hero-art:after{content:'';position:absolute;border:1px solid #ff791d40;border-radius:50%;width:85%;aspect-ratio:1;z-index:-1}.hero-art:after{width:65%;border-style:dashed;animation:spin 35s linear infinite}.hero-art svg{width:85%;max-width:350px;filter:drop-shadow(0 25px 35px #ff791d33);animation:float 5s ease-in-out infinite}.art-label{position:absolute;bottom:4%;font-size:11px;letter-spacing:3px;font-weight:700;color:var(--mut)}@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{50%{transform:translateY(-12px)}}
+.btn{position:relative;overflow:hidden;clip-path:none;border-radius:12px;padding:13px 22px;font:700 14px Inter,sans-serif;line-height:1.5;background:#ff791d;color:#17100a;border:1px solid #ff791d;transition:transform .2s,box-shadow .2s,background .2s}.btn:after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 20%,#ffffff40 50%,transparent 80%);transform:translateX(-130%);transition:transform .55s;pointer-events:none}.btn:hover:after{transform:translateX(130%)}.btn:hover{transform:translateY(-3px);box-shadow:0 8px 24px #ff791d35}.btn:active{transform:scale(.97)}.btn.wa{background:#25d366;border-color:#25d366;color:#082b18}.btn.wa:hover{box-shadow:0 8px 24px #25d36635}.btn.ghost{background:var(--panel);color:var(--txt);border-color:var(--line)}.btn.sm{padding:9px 13px;font-size:12px}.btn.red{background:#f0526317;color:var(--bad);border-color:#f0526350}.btn.off{background:var(--soft);border-color:var(--line);color:var(--mut)}
+.trust{gap:1px;border:1px solid var(--line);border-radius:18px;background:var(--line);overflow:hidden;margin-top:24px}.trust div{background:var(--panel);border:0;padding:25px 28px}.trust b{font-size:15px;letter-spacing:.5px;margin-bottom:4px}.trust span{font-size:13px}section{padding:76px 0}section>.wrap>h2,.sech{font-size:clamp(28px,4vw,42px);letter-spacing:-1.3px;margin-bottom:24px}#how{background:var(--soft)!important;border-block:1px solid var(--line)}.tools{padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:16px;margin-bottom:28px;gap:12px}input,select,textarea{background:var(--field);border:1px solid var(--line);border-radius:10px;font:400 14px/1.5 Inter,sans-serif;padding:13px 15px;transition:border .2s,box-shadow .2s}input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cy);box-shadow:0 0 0 3px #ff791d20}.grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:24px}.card{border-radius:18px;overflow:hidden;box-shadow:var(--shadow);animation:rise .45s both}.card:before,.card:after{display:none}.card:hover{transform:translateY(-7px);box-shadow:0 18px 38px #ff791d1c;border-color:var(--cy)}.media{background:radial-gradient(ellipse,#ff791d25,#161316);overflow:hidden}.media img{transition:transform .45s}.media:hover img{transform:scale(1.045)}.play i{background:#121212cc;color:#ff9b50;border-color:#ff9b50;box-shadow:none}.tag{border:0;border-radius:7px;background:#171412dd;color:#ff9b50;font:700 11px Inter,sans-serif;padding:7px 11px}.soldtag{font-family:Outfit,sans-serif}.body{padding:22px;gap:13px}.body h3{font-size:23px;letter-spacing:-.4px}.body p{font-size:14px;line-height:1.7}.price{font-size:32px;font-weight:800;letter-spacing:-1px}.price small{font:700 12px Inter,sans-serif;letter-spacing:0}.other{font-size:12px}.empty{padding:64px 20px;border:1px dashed var(--line);border-radius:18px;background:var(--panel)}.step{border-radius:18px;padding:28px;transition:transform .2s,border-color .2s}.step:hover{transform:translateY(-4px);border-color:var(--cy)}.step b{font-size:38px;font-weight:800}.step h3{font-size:22px}.step p{font-size:14px}details{border-radius:12px;overflow:hidden}summary{font:600 16px Inter,sans-serif;padding:20px}details p{font-size:14px;padding:0 20px 20px}footer{padding:36px 0;font-size:13px}.fab{box-shadow:0 8px 25px #25d36640;transition:transform .2s;color:#0b311b}.fab:hover{transform:scale(1.1)}
+#admin{min-height:80vh;padding:36px 0 64px}#admin .wrap{max-width:1240px}.admin-head{margin:0 0 24px}.admin-head h1{font-size:40px;letter-spacing:-1.5px;line-height:1.1}.admin-head p{color:var(--mut);margin-top:8px}.admin-layout{display:grid;grid-template-columns:210px minmax(0,1fr);gap:26px;align-items:start}.admin-sidebar{position:sticky;top:105px;padding:15px;background:var(--panel);border:1px solid var(--line);border-radius:16px}.admin-sidebar a{display:block;text-decoration:none;color:var(--mut);font-weight:600;padding:13px;border-radius:10px;font-size:13px}.admin-sidebar a:hover{background:var(--soft);color:var(--cy)}.admin-sidebar .eyebrow{margin:10px 12px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.stat span{font-size:12px;color:var(--mut);font-weight:600}.stat strong{display:block;font:800 34px Outfit,sans-serif;color:var(--cy)}.box{border-radius:18px;padding:26px;box-shadow:var(--shadow);margin:20px 0;scroll-margin-top:100px}.box h2{font-size:24px;letter-spacing:-.5px;margin-bottom:20px}.row{gap:16px;margin-bottom:18px}label{font-size:12px;font-weight:600;margin-bottom:7px}.li{padding:16px 0;gap:14px}.li .acts{flex-wrap:wrap}.msg{background:var(--field);border-radius:10px;color:var(--mut)}#loginBox{max-width:520px;margin:45px auto}#loginBox .row{grid-template-columns:1fr}#loginBtn{width:100%}.toast{border-radius:12px;box-shadow:var(--shadow)}#who{font-size:18px;overflow-wrap:anywhere}.admin-mode header nav{display:none}.admin-mode #langSeg{display:none}.admin-mode #adminBack{display:inline-flex}#adminBack{display:none}.admin-mode .header-actions{margin-inline-start:auto}.inventory-item{font-weight:600;overflow-wrap:anywhere}.inventory-meta{font-size:12px;color:var(--mut);font-weight:400}.status-pill{display:inline-block;padding:3px 8px;border-radius:20px;font-size:10px;font-weight:700;background:#39d98a18;color:var(--ok);margin-inline-start:8px}.status-pill.sold{background:#f0526318;color:var(--bad)}
+@media(max-width:820px){header .wrap{gap:10px;min-height:70px;padding-block:10px}header nav{order:3;width:100%;justify-content:center;gap:25px;padding:4px 0}.hero .wrap{grid-template-columns:1fr}.hero{padding:55px 0 35px}.hero-art{min-height:230px;max-width:340px;width:100%;margin:auto}.hero-art svg{max-width:230px}.hero-art:before{width:75%}.hero-art:after{width:55%}.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:static;display:flex;flex-wrap:wrap;gap:4px}.admin-sidebar .eyebrow{display:none}.admin-sidebar a{padding:10px}.wrap{padding-inline:18px}section{padding:48px 0}.trust{margin-inline:18px}.tools input,.tools select{max-width:none;flex:1 1 180px}.tools .seg{margin-inline-start:0}.box{padding:18px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:28px}.header-actions{margin-inline-start:auto}}
+@media(max-width:420px){.brand{font-size:17px;gap:4px}.brand:before{width:30px;height:30px;font-size:20px}.seg button{padding:7px 8px}.header-actions{gap:5px}#themeToggle{width:34px;height:34px}.cta .btn{flex:1 1 100%}.hero h1{font-size:43px}.row{grid-template-columns:1fr}.stat span{font-size:10px}.admin-head h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* V2: responsive brand, precision theme control and motion */
+:root{--header-height:88px}html{scroll-padding-top:var(--header-height)}body{overflow-wrap:anywhere}header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:24px;min-height:88px}header nav{justify-content:center;min-width:0}header .header-actions{justify-self:end;min-width:0}.brand{gap:11px;line-height:1;min-width:0}.brand:before{display:none}.brand-mark{width:52px;height:52px;flex:none;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s}.brand:hover .brand-mark{transform:rotate(-7deg) scale(1.06);filter:drop-shadow(0 4px 12px #ff791d55)}.brand-type{display:grid;gap:5px;letter-spacing:-1.1px;font:900 29px/1 Outfit,system-ui,sans-serif}.brand-xd{color:var(--cy);margin-inline-start:3px}.brand-type small{font:700 9px/1 Inter,sans-serif;letter-spacing:2px;color:var(--mut)}
+#themeToggle{box-sizing:border-box;display:flex;align-items:center;justify-content:center;flex:0 0 44px;width:44px;height:44px;padding:0;margin:0;line-height:1;position:relative;overflow:hidden;appearance:none;transform:none;transition:background .25s,border-color .25s,box-shadow .25s}#themeToggle svg{display:block;width:22px;height:22px;flex:none;position:absolute;inset:0;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s,transform .35s}#themeToggle .sun-icon{color:var(--cy);opacity:1;transform:rotate(0) scale(1)}#themeToggle .moon-icon{opacity:0;transform:rotate(-70deg) scale(.45)}[data-theme=light] #themeToggle .sun-icon{opacity:0;transform:rotate(70deg) scale(.45)}[data-theme=light] #themeToggle .moon-icon{opacity:1;transform:rotate(0) scale(1)}#themeToggle:hover{transform:none;border-color:var(--cy);box-shadow:0 0 0 3px #ff791d18}#themeToggle:active{transform:scale(.94)}
+.hero{background:radial-gradient(ellipse at 80% 30%,#ff791d25,transparent 56%),var(--bg)}.hero:after{animation:ambient 9s ease-in-out infinite alternate;pointer-events:none}.hero:before{animation:grid 14s linear infinite;pointer-events:none}.hero-art{animation:appear .9s .18s both}.hero-art:before{animation:halo 4s ease-in-out infinite}.hero-art svg{animation:float 5s ease-in-out infinite;max-width:390px}.eyebrow:before{animation:signal 2.8s infinite}.hero h1 em{background:linear-gradient(110deg,var(--cy) 20%,var(--mg) 50%,var(--cy) 80%);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:gradientMove 7s linear infinite}.hero .eyebrow{animation:rise .7s both}.trust div{transition:background .25s,transform .25s}.trust div:hover{background:var(--soft)}.trust b{display:flex;align-items:center;gap:9px}.trust b:before{content:'◆';color:var(--cy);font-size:12px}.step{position:relative;overflow:hidden}.step:after{content:'';position:absolute;inset:0 auto auto 0;height:3px;width:0;background:var(--cy);transition:width .45s}.step:hover:after{width:100%}.card{animation:cardIn .45s both;min-width:0}.card:nth-child(3n+2){animation-delay:.07s}.card:nth-child(3n){animation-delay:.14s}.card .play i{transition:transform .25s,box-shadow .25s}.card:hover .play i{box-shadow:0 0 0 8px #ff791d30}.btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:normal}.btn.sm{min-height:40px}.btn:active:after{transform:translateX(130%)}.btn:focus-visible{outline-offset:4px}.fab{z-index:11;bottom:max(18px,env(safe-area-inset-bottom));animation:appear .5s both}.fab svg{width:29px;height:29px;fill:currentColor}.toast{max-width:calc(100% - 32px);width:max-content;animation:toastIn .3s both}.stat{transition:transform .25s,border-color .25s;min-width:0}.stat:hover{transform:translateY(-3px);border-color:var(--cy)}.stat strong{font-variant-numeric:tabular-nums}.admin-sidebar a{transition:background .2s,color .2s,transform .2s}.admin-sidebar a:hover{transform:translateX(3px)}.admin-layout>*{min-width:0}.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}.row>*{min-width:0}.box{min-width:0}.li>*{min-width:0}.li .acts{max-width:100%}.tools>*{min-width:0}details[open] p{animation:rise .25s both}.reveal-ready{animation:rise .65s both}.admin-mode header .wrap{grid-template-columns:auto 1fr}.admin-mode .header-actions{grid-column:2}.admin-mode header nav{display:none}
+@keyframes ambient{to{transform:translate(-100px,75px);opacity:.55}}@keyframes halo{50%{transform:scale(1.04);opacity:.45}}@keyframes signal{50%{box-shadow:0 0 0 5px #ff791d15}}@keyframes gradientMove{to{background-position:200% center}}@keyframes appear{from{opacity:0;scale:.94}to{opacity:1;scale:1}}@keyframes cardIn{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}@keyframes toastIn{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media(max-width:1000px){:root{--header-height:126px}header .wrap{grid-template-columns:minmax(0,1fr) auto;gap:10px 12px;padding-block:12px}header nav{grid-column:1/-1;grid-row:2;order:0;width:100%;justify-content:center;gap:26px;padding:3px 0}.header-actions{grid-column:2;grid-row:1;margin:0}.admin-mode header .wrap{min-height:78px}.hero .wrap{gap:24px}}
+@media(max-width:600px){:root{--header-height:124px}.wrap{padding-inline:16px}header .wrap{padding-inline:12px;gap:8px}.brand{gap:7px}.brand-mark{width:43px;height:43px}.brand-type{font-size:24px;gap:4px}.brand-type small{font-size:7px;letter-spacing:1.3px}header .header-actions{gap:5px}#themeToggle{width:40px;height:40px;flex-basis:40px}#themeToggle svg{width:21px;height:21px}#langSeg{gap:1px;padding:2px}#langSeg button{padding:8px 6px;min-height:34px;font-size:11px}header nav{gap:clamp(12px,5vw,27px)}header nav a{font-size:13px;padding:5px 0}.hero{padding:42px 0 30px}.hero h1{font-size:clamp(35px,10vw,56px);letter-spacing:-.045em}.hero p{font-size:15px;margin:18px 0 24px}.hero .wrap{gap:12px}.hero-art{min-height:215px}.hero-art svg{max-width:235px}.hero .eyebrow{font-size:9px;letter-spacing:1.3px}.cta{gap:9px}.cta .btn{flex:1 1 100%;min-height:48px}.trust{margin-inline:16px;grid-template-columns:1fr}.trust div{padding:18px}.tools{display:grid;grid-template-columns:1fr;gap:9px;padding:10px}.tools input,.tools select{width:100%;max-width:none;min-height:46px;font-size:16px}.tools .seg{width:100%;margin:0}.tools .seg button{flex:1;min-height:39px}.grid{gap:18px}.body{padding:18px}.body h3{font-size:21px}.box{padding:16px}.box h2{font-size:21px}.admin-sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:8px}.admin-sidebar a{font-size:12px;padding:10px 8px}.stats{gap:6px}.stat{padding:10px 8px}.stat strong{font-size:26px}.stat span{font-size:11px}.li .acts{width:100%;gap:6px}.li .acts .btn{flex:1 1 auto}.row{grid-template-columns:1fr}input,select,textarea{font-size:16px}#admin{padding-top:25px}.admin-mode #adminBack{font-size:11px;padding:8px}.fab{width:50px;height:50px;inset-inline-end:12px}.steps{grid-template-columns:1fr}.step{padding:23px}}
+@media(max-width:345px){.brand-mark{width:36px;height:36px}.brand-type{font-size:20px}.brand-type small{font-size:6px}.brand{gap:5px}header .wrap{padding-inline:8px}#langSeg button{padding-inline:4px}#themeToggle{width:36px;height:36px;flex-basis:36px}.stat span{font-size:10px}}
+@media(hover:none){.card:hover,.step:hover,.stat:hover,.btn:hover{transform:none}.btn:active{transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="#">RAZA <b>ACCOUNTS</b></a>
+<header><div class="wrap"><a class="brand" href="#"><svg class="brand-mark" viewBox="0 0 56 56" aria-hidden="true"><defs><linearGradient id="logoGrad" x2="1" y2="1"><stop stop-color="#ffb16b"/><stop offset="1" stop-color="#ff620c"/></linearGradient></defs><path d="M12 2H44L54 12V44L44 54H12L2 44V12Z" fill="url(#logoGrad)"/><path d="M15 12H32Q43 12 43 23Q43 31 35 34L45 45H33L22 32V45H12L15 12ZM24 20L23 26H32Q35 26 35 23Q35 20 32 20Z" fill="#17100b"/><path d="M5 17V13L13 5H29" fill="none" stroke="#ffe1bf" stroke-width="2"/></svg><span class="brand-type"><span>RAZA<span class="brand-xd">XD</span></span><small>ACCOUNTS STORE</small></span></a>
 <nav><a href="#accounts" data-i="nav_acc"></a><a href="#how" data-i="nav_how"></a><a href="#faq" data-i="nav_faq"></a></nav>
-<div class="seg" id="langSeg"><button data-l="en">EN</button><button data-l="ur">اردو</button><button data-l="hi">हिं</button></div></div></header>
+<div class="header-actions"><a id="adminBack" class="btn sm ghost" href="#">View store</a><button id="themeToggle" type="button" aria-label="Switch to light mode" title="Switch theme"><svg viewBox="0 0 24 24" class="sun-icon" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg><svg viewBox="0 0 24 24" class="moon-icon" aria-hidden="true"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1 9 9 0 1 0 20.9 13.4Z"/></svg></button><div class="seg" id="langSeg"><button data-l="en">EN</button><button data-l="ur">اردو</button><button data-l="hi">हिं</button></div></div></div></header>
 
 <main id="shop">
-<section class="hero"><div class="wrap">
+<section class="hero"><div class="wrap"><div class="hero-copy"><div class="eyebrow">RAZA XD / GAMING MARKETPLACE</div>
 <h1><span data-i="h1a"></span><em data-i="h1b"></em></h1>
 <p data-i="sub"></p>
 <div class="cta"><a class="btn" href="#accounts" data-i="cta1"></a><a class="btn wa" id="waTop" target="_blank" rel="noopener" data-i="cta2"></a></div>
-</div></section>
+</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 360 260" fill="none"><defs><linearGradient id="controller" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffad64"/><stop offset="1" stop-color="#e64e00"/></linearGradient></defs><path d="M112 63h136c39 0 66 29 76 65l21 71c9 32-25 47-43 24l-48-55H106l-48 55c-18 23-52 8-43-24l21-71c10-36 37-65 76-65Z" fill="url(#controller)" stroke="#ffbc86" stroke-width="2"/><path d="M112 77h136c33 0 55 22 66 53l15 50" stroke="#ffd0ac" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/><circle cx="106" cy="125" r="34" fill="#271b16"/><path d="M106 108v34M89 125h34" stroke="#ffb579" stroke-width="10" stroke-linecap="round"/><circle cx="255" cy="125" r="34" fill="#271b16"/><g fill="#ffb579"><circle cx="255" cy="107" r="6"/><circle cx="273" cy="125" r="6"/><circle cx="255" cy="143" r="6"/><circle cx="237" cy="125" r="6"/></g><circle cx="147" cy="164" r="16" fill="#33231b" stroke="#ffb579" stroke-width="2"/><circle cx="213" cy="164" r="16" fill="#33231b" stroke="#ffb579" stroke-width="2"/><path d="M166 107h28" stroke="#4b2919" stroke-width="5" stroke-linecap="round"/></svg><span class="art-label">PLAY YOUR NEXT LEVEL</span></div></div></section>
 <div class="trust wrap" style="padding:0"><div><b data-i="t1t"></b><span data-i="t1d"></span></div><div><b data-i="t2t"></b><span data-i="t2d"></span></div><div><b data-i="t3t"></b><span data-i="t3d"></span></div></div>
 
 <section id="accounts"><div class="wrap">
@@ -112,35 +134,38 @@ label{font-size:15px;color:var(--mut);display:block;margin-bottom:3px}
 <details><summary data-i="q2"></summary><p data-i="a2"></p></details>
 <details><summary data-i="q3"></summary><p data-i="a3"></p></details></div></section>
 </main>
-<a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+<a class="fab" id="waFab" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.7 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 2a8 8 0 1 1-4.5 14.6l-.4-.2-2.3.6.6-2.3-.2-.4A8 8 0 0 1 12 4zm-3.2 3c-.5 0-1.4.8-1.4 2 0 2.9 3.5 6.5 6.5 7.2 1.5.4 2.7-.7 2.9-1.6.1-.4-.1-.6-.5-.8l-2-1c-.3-.1-.5 0-.7.3l-.6.8c-.2.2-.4.2-.7.1-1.4-.6-2.6-1.7-3.2-3-.1-.3 0-.4.2-.6l.5-.6c.2-.2.2-.5.1-.7l-.9-1.8c-.1-.2-.1-.3-.4-.3z"/></svg></a>
 
 <main id="admin" class="hide"><div class="wrap">
 <div class="box" id="loginBox"><h2>Admin / Staff login</h2>
 <div class="row"><div><label>Email</label><input id="em" type="email" autocomplete="username"></div><div><label>Password</label><input id="pw" type="password" autocomplete="current-password"></div></div>
 <button class="btn" id="loginBtn">Login</button><div class="msg hide" id="loginMsg"></div></div>
 
-<div id="panel" class="hide">
+<div id="panel" class="hide"><div class="admin-head"><div class="eyebrow">RAZA / MANAGEMENT</div><h1>Dashboard</h1><p>Manage your game accounts, inventory and team.</p></div><div class="admin-layout"><aside class="admin-sidebar"><div class="eyebrow">Workspace</div><a href="#admin" data-jump="panel">Overview</a><a href="#admin" data-jump="accountForm">Add account</a><a href="#admin" data-jump="inventory">Inventory</a><a id="staffNav" class="hide" href="#admin" data-jump="staffBox">Staff management</a></aside><div>
 <div class="li" style="border:0"><h2 id="who"></h2><button class="btn sm ghost" id="logout">Logout</button></div>
-<div class="box"><h2 id="formTitle">Naya account add karo</h2>
+<div class="stats"><div class="stat"><span>Total accounts</span><strong id="statTotal">0</strong></div><div class="stat"><span>Available</span><strong id="statAvailable">0</strong></div><div class="stat"><span>Sold</span><strong id="statSold">0</strong></div></div><div class="box" id="accountForm"><h2 id="formTitle">Add new account</h2>
 <div class="row">
-<div><label>Title</label><input id="f_title" placeholder="Jaise: PUBG Mobile Conqueror ID"></div>
+<div><label>Title</label><input id="f_title" placeholder="e.g. PUBG Mobile Conqueror ID"></div>
 <div><label>Game</label><input id="f_game" placeholder="PUBG, Free Fire, COD…"></div>
 <div><label>YouTube video link (Unlisted)</label><input id="f_video" placeholder="https://youtu.be/…"></div></div>
 <div class="row">
 <div><label>Price PKR</label><input id="f_pkr" type="number" min="0"></div>
 <div><label>Price INR</label><input id="f_inr" type="number" min="0"></div>
 <div><label>Price USDT</label><input id="f_usdt" type="number" min="0" step="0.01"></div></div>
-<label>Details (har line alag)</label><textarea id="f_details" rows="5" placeholder="Level, skins, rank, email access…"></textarea>
+<label>Account details (one feature per line)</label><textarea id="f_details" rows="5" placeholder="Level, skins, rank, email access…"></textarea>
 <div style="display:flex;gap:10px;margin-top:12px"><button class="btn" id="save">Save account</button><button class="btn ghost hide" id="cancel">Cancel</button></div></div>
-<div class="box"><h2>Saare accounts</h2><div id="adminList"></div></div>
+<div class="box" id="inventory"><h2>Account inventory</h2><div id="adminList"></div></div>
 
-<div class="box hide" id="staffBox"><h2>Staff (sirf owner)</h2>
-<div class="row"><div><label>Staff email</label><input id="s_em" type="email"></div><div><label>Staff password (min 6)</label><input id="s_pw" type="text"></div></div>
-<button class="btn" id="addStaff">Staff add karo</button><div id="staffList" style="margin-top:14px"></div></div>
-</div></div></main>
+<div class="box hide" id="staffBox"><h2>Staff management (owner only)</h2>
+<div class="row"><div><label>Staff email</label><input id="s_em" type="email"></div><div><label>Staff password (min 6)</label><input id="s_pw" type="password" autocomplete="new-password"></div></div>
+<button class="btn" id="addStaff">Add staff member</button><div id="staffList" style="margin-top:14px"></div></div>
+</div></div></div></div></main>
 
-<footer><div class="wrap">© Raza Accounts</div></footer>
+<footer><div class="wrap">© Raza XD Accounts</div></footer>
 
+<script>
+(function(){const root=document.documentElement;let theme='dark';try{theme=localStorage.getItem('raza-theme')||'dark'}catch(e){}const b=document.getElementById('themeToggle');function apply(){root.dataset.theme=theme;b.setAttribute('aria-label',theme==='dark'?'Switch to light mode':'Switch to dark mode')}apply();b.onclick=()=>{theme=theme==='dark'?'light':'dark';try{localStorage.setItem('raza-theme',theme)}catch(e){}apply()};document.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.jump).scrollIntoView({behavior:'smooth',block:'start'})});})();
+</script>
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged,createUserWithEmailAndPassword} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -211,7 +236,7 @@ onSnapshot(query(collection(db,'accounts'),orderBy('createdAt','desc')),s=>{
 },e=>{$('list').innerHTML='';$('list').append(el('div','empty',tr('loaderr')))});
 
 /* ---------- Routing (admin is private: open /#admin directly) ---------- */
-function route(){const a=location.hash==='#admin';$('shop').classList.toggle('hide',a);$('admin').classList.toggle('hide',!a);$('waFab').classList.toggle('hide',a);if(a)scrollTo(0,0)}
+function route(){const a=location.hash==='#admin';document.body.classList.toggle('admin-mode',a);$('shop').classList.toggle('hide',a);$('admin').classList.toggle('hide',!a);$('waFab').classList.toggle('hide',a);if(a)scrollTo(0,0)}
 addEventListener('hashchange',route);route();applyLang();
 
 /* ---------- Auth ---------- */
@@ -224,14 +249,14 @@ onAuthStateChanged(auth,async u=>{
  isOwner=false;
  try{await getDocs(collection(db,'staff'));isOwner=true}catch(e){}
  $('who').textContent=(isOwner?'Owner: ':'Staff: ')+u.email;
- $('staffBox').classList.toggle('hide',!isOwner);
+ $('staffBox').classList.toggle('hide',!isOwner);$('staffNav').classList.toggle('hide',!isOwner);
  if(isOwner)loadStaff();
  renderAdminList();
 });
 
 /* ---------- Accounts CRUD ---------- */
 const F=['title','game','video','pkr','inr','usdt','details'];
-function clearForm(){F.forEach(k=>$('f_'+k).value='');editId=null;$('formTitle').textContent='Naya account add karo';$('cancel').classList.add('hide')}
+function clearForm(){F.forEach(k=>$('f_'+k).value='');editId=null;$('formTitle').textContent='Add new account';$('cancel').classList.add('hide')}
 $('cancel').onclick=clearForm;
 $('save').onclick=async()=>{
  const d={};F.forEach(k=>d[k]=$('f_'+k).value.trim());
@@ -244,13 +269,13 @@ $('save').onclick=async()=>{
  }catch(e){toast('Save nahi hua: permission ya internet check karo',1)}
 };
 function renderAdminList(){
- const L=$('adminList');if(!L)return;L.innerHTML='';
+ const L=$('adminList');if(!L)return;L.innerHTML='';$('statTotal').textContent=items.length;$('statSold').textContent=items.filter(a=>a.sold).length;$('statAvailable').textContent=items.filter(a=>!a.sold).length;
  if(!items.length){L.append(el('div','msg','Abhi koi account nahi. Upar form se pehla account add karo.'));return}
  items.forEach(a=>{
-  const r=el('div','li'),t=el('div',null,`${a.title} — ${a.game||''} ${a.sold?'(SOLD)':''}`);
+  const r=el('div','li'),t=el('div','inventory-item',a.title);t.append(el('span','status-pill'+(a.sold?' sold':''),a.sold?'SOLD':'AVAILABLE'),el('div','inventory-meta',`${a.game||'Game'} · ${fmt(a.pkr)} PKR`));
   const x=el('div','acts');
-  const e=el('button','btn sm ghost','Edit');e.onclick=()=>{editId=a.id;F.forEach(k=>$('f_'+k).value=a[k]??'');$('formTitle').textContent='Account edit karo';$('cancel').classList.remove('hide');scrollTo(0,0)};
-  const s=el('button','btn sm ghost',a.sold?'Available karo':'Sold karo');s.onclick=()=>updateDoc(doc(db,'accounts',a.id),{sold:!a.sold}).catch(()=>toast('Nahi hua',1));
+  const e=el('button','btn sm ghost','Edit');e.onclick=()=>{editId=a.id;F.forEach(k=>$('f_'+k).value=a[k]??'');$('formTitle').textContent='Edit account';$('cancel').classList.remove('hide');$('accountForm').scrollIntoView({behavior:'smooth'})};
+  const s=el('button','btn sm ghost',a.sold?'Mark available':'Mark sold');s.onclick=()=>updateDoc(doc(db,'accounts',a.id),{sold:!a.sold}).catch(()=>toast('Nahi hua',1));
   const d=el('button','btn sm red','Delete');d.onclick=()=>{if(confirm('Ye account delete karna hai?'))deleteDoc(doc(db,'accounts',a.id)).then(()=>toast('Delete ho gaya')).catch(()=>toast('Nahi hua',1))};
   x.append(e,s,d);r.append(t,x);L.append(r);
  });
@@ -261,7 +286,7 @@ async function loadStaff(){
  const L=$('staffList');L.innerHTML='';
  const s=await getDocs(collection(db,'staff'));
  if(s.empty)L.append(el('div','msg','Abhi koi staff nahi.'));
- s.forEach(d=>{const r=el('div','li'),b=el('button','btn sm red','Access hatao');
+ s.forEach(d=>{const r=el('div','li'),b=el('button','btn sm red','Remove access');
   b.onclick=async()=>{if(confirm('Is staff ka access hatana hai?')){await deleteDoc(doc(db,'staff',d.id));loadStaff()}};
   r.append(el('div',null,d.data().email),b);L.append(r)});
 }
@@ -276,5 +301,7 @@ $('addStaff').onclick=async()=>{
  }catch(e){toast('Staff nahi bana: email pehle se use mein ho sakti hai',1)}
 };
 </script>
-</body>
+<script>
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('reveal-ready');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.trust,.step,#faq details,.admin-head,.stat').forEach(e=>observer.observe(e));}
+</script></body>
 </html>
