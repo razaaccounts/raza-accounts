@@ -1,1 +1,8 @@
-{"name":"raza-xd","version":"6.0.0","private":true,"engines":{"node":"22.x"}}
+{
+  "name": "raza-xd",
+  "version": "6.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  }
+}
