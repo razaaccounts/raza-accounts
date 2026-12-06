@@ -5,7 +5,7 @@
       "headers": [
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-jyOR/83LPcK2Peb9Vx6eKett9K3wiuAmuLs5UkGBjZc=' 'sha256-7FuRReWt9HTOrNiLk5PvfndbxePpnRXhW8svTdcj0bI=' 'sha256-Ib9kl3kl/47EvPn1mBaaCQktSMM8HO+nx/TCQwOXTQo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://i.ytimg.com; connect-src 'self' https://*.googleapis.com https://raza-accounts.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com; frame-src https://www.youtube.com https://raza-accounts.firebaseapp.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self' https://www.gstatic.com 'sha256-jyOR/83LPcK2Peb9Vx6eKett9K3wiuAmuLs5UkGBjZc=' 'sha256-0zEDbIYud6Ln9YId2LhCsh+ur5R07AUoZtl35270xTg=' 'sha256-Ib9kl3kl/47EvPn1mBaaCQktSMM8HO+nx/TCQwOXTQo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://i.ytimg.com https://image.mux.com; connect-src 'self' https://*.googleapis.com https://raza-accounts.firebaseapp.com https://*.firebaseio.com wss://*.firebaseio.com https://storage.googleapis.com https://*.storage.googleapis.com https://*.mux.com; frame-src https://player.mux.com https://www.youtube.com https://raza-accounts.firebaseapp.com; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'; upgrade-insecure-requests"
         },
         {
           "key": "X-Frame-Options",
